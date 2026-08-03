@@ -1,5 +1,7 @@
 import { createContext, useEffect, useState } from 'react';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
 export const OpinionsContext = createContext({
   opinions: null,
   addOpinion: (opinion) => {},
@@ -12,7 +14,7 @@ export function OpinionsContextProvider({ children }) {
 
   useEffect(() => {
     async function loadOpinions() {
-      const response = await fetch('http://localhost:3000/opinions');
+      const response = await fetch(`${API_URL}/opinions`);
       const opinions = await response.json();
       setOpinions(opinions);
     }
@@ -21,7 +23,7 @@ export function OpinionsContextProvider({ children }) {
   }, []);
 
   async function addOpinion(enteredOpinionData) {
-    const response = await fetch('http://localhost:3000/opinions', {
+    const response = await fetch(`${API_URL}/opinions`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -38,7 +40,7 @@ export function OpinionsContextProvider({ children }) {
   }
 
   async function upvoteOpinion(id) {
-    const response = await fetch(`http://localhost:3000/opinions/${id}/upvote`,{
+    const response = await fetch(`${API_URL}/opinions/${id}/upvote`,{
       method: 'POST',
     });
 
@@ -56,7 +58,7 @@ export function OpinionsContextProvider({ children }) {
   }
 
   async function downvoteOpinion(id) {
-    const response = await fetch(`http://localhost:3000/opinions/${id}/downvote`, {
+    const response = await fetch(`${API_URL}/opinions/${id}/downvote`, {
       method: 'POST',
     });
     if (!response.ok) {
