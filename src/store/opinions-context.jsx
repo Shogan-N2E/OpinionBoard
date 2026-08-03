@@ -1,6 +1,10 @@
 import { createContext, useEffect, useState } from 'react';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+const API_URL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD
+    ? 'https://opinionboard-iodt.onrender.com'
+    : 'http://localhost:3000');
 
 export const OpinionsContext = createContext({
   opinions: null,
